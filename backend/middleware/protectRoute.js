@@ -2,6 +2,7 @@ import User from "../models/user.model.js";
 import jwt from "jsonwebtoken";
 
 export const protectRoute = async (req, res, next) => {
+	console.log("Inside protectRoute middleware");
 	try {
 		// Get token from cookies
 		const token = req.cookies.jwt;
@@ -22,7 +23,7 @@ export const protectRoute = async (req, res, next) => {
 
 		// If user not found
 		if (!user) {
-			return res.status(404).json({ error: "User not found" });
+			return res.status(404).json({ error: "User  not found" });
 		}
 
 		// Attach user to request object

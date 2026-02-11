@@ -7,6 +7,7 @@ import cookieParser from "cookie-parser";
 import authRoutes from "./routes/auth.route.js";
 import userRoutes from "./routes/user.route.js";
 import postRoutes from "./routes/post.route.js";
+import notificationRoutes from "./routes/notification.route.js";
 import { v2 as cloudinary } from "cloudinary";
 
 // Import database connection function - utility function to connect to MongoDB
@@ -43,6 +44,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 // Post routes
 app.use("/api/posts", postRoutes);
+// Notification routes
+app.use("/api/notifications", notificationRoutes);
 
 // Listen on port 5000
 app.listen(PORT, () => {

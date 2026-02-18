@@ -11,8 +11,14 @@ import { FaArrowLeft } from "react-icons/fa6";
 import { IoCalendarOutline } from "react-icons/io5";
 import { FaLink } from "react-icons/fa";
 import { MdEdit } from "react-icons/md";
+import { useQuery } from "@tanstack/react-query";
 
 const ProfilePage = () => {
+	useQuery({
+		// we use queryKey to give a unique name to our query and refer to it later when we want to access the data or refetch it. In this case, we can use the same queryKey "authUser" as in App.jsx to access the authenticated user data from the React Query cache, which allows us to avoid making another API call to fetch the authenticated user data, and we can simply access it from the cache.
+		queryKey: ["authUser"],
+	});
+
 	const [coverImg, setCoverImg] = useState(null);
 	const [profileImg, setProfileImg] = useState(null);
 	const [feedType, setFeedType] = useState("posts");

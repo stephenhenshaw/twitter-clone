@@ -53,7 +53,6 @@ export const followUnfollowUser = async (req, res) => {
 			await User.findByIdAndUpdate(req.user._id, {
 				$pull: { following: id },
 			}); // Remove the user to modify from current user's following
-			// TODO: return the id of the user as a response
 			res.status(200).json({ message: "User unfollowed successfully" });
 		} else {
 			// Follow the user
@@ -73,7 +72,6 @@ export const followUnfollowUser = async (req, res) => {
 			// Save the new notification to the database
 			await newNotification.save();
 			// Respond with success message
-			// TODO: return the id of the user as a response
 			res.status(200).json({ message: "User followed successfully" });
 		}
 	} catch (error) {

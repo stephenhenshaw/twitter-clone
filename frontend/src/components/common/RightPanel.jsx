@@ -1,5 +1,8 @@
+// This component displays a list of suggested users to follow in the right panel of the application. It fetches the suggested users from the server and allows the authenticated user to follow them directly from the panel. The component also handles loading states and displays appropriate feedback to the user.
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
+
+import useFollow from "../../hooks/useFollow";
 
 import RightPanelSkeleton from "../skeletons/RightPanelSkeleton";
 import LoadingSpinner from "./LoadingSpinner";
@@ -21,6 +24,8 @@ const RightPanel = () => {
 			}
 		},
 	});
+
+	const { follow, isPending } = useFollow();
 
 	if (suggestedUsers?.length === 0) return <div className="md:w-64 w-0"></div>;
 
@@ -65,9 +70,10 @@ const RightPanel = () => {
 										className="btn bg-white text-black hover:bg-white hover:opacity-90 rounded-full btn-sm"
 										onClick={(e) => {
 											e.preventDefault();
+											follow(user._id);
 										}}
 									>
-										{isLoading ? <LoadingSpinner size="sm" /> : "Follow"}
+										{isPending ? <LoadingSpinner size="sm" /> : "Follow"}
 									</button>
 								</div>
 							</Link>

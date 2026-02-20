@@ -34,11 +34,11 @@ const CreatePost = () => {
 				});
 				const data = await res.json();
 				if (!res.ok) {
-					throw new Error("Failed to create post", data.error);
+					throw new Error(data.error || "Something went wrong");
 				}
 				return data;
 			} catch (error) {
-				throw new Error(error || "An error occurred while creating the post");
+				throw new Error(error);
 			}
 		},
 		onSuccess: () => {
@@ -114,11 +114,7 @@ const CreatePost = () => {
 						{isPending ? "Posting..." : "Post"}
 					</button>
 				</div>
-				{isError && (
-					<div className="text-red-500">
-						{error.message || "An error occurred while creating the post."}
-					</div>
-				)}
+				{isError && <div className="text-red-500">{error.message}</div>}
 			</form>
 		</div>
 	);

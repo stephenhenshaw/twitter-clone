@@ -23,17 +23,14 @@ cloudinary.config({
 	api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
-// Create an Express application
+// Create an instance of the Express application
 const app = express();
-// Set the port from environment variables or default to 5000
+// Define the port on which the server will listen, using an environment variable or defaulting to 5000
 const PORT = process.env.PORT || 5000;
 
-// Call middleware
-// A function that runs between request and response
-// Helps to parse req.body
-app.use(express.json());
-// Middleware to parse URL-encoded bodies - form submissions
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: "5mb" })); // to parse req.body
+// limit shouldn't be too high to prevent DOS
+app.use(express.urlencoded({ extended: true })); // to parse form data(urlencoded)
 
 // Middleware to parse cookies
 app.use(cookieParser());

@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-hot-toast";
 import LoadingSpinner from "./LoadingSpinner";
+import { formatPostDate } from "../../utils/date";
 
 const Post = ({ post }) => {
 	const [comment, setComment] = useState(""); // State for managing the comment input
@@ -15,6 +16,14 @@ const Post = ({ post }) => {
 	const { data: authUser } = useQuery({ queryKey: ["authUser"] }); // Fetching authenticated user data
 
 	const queryClient = useQueryClient(); // Query client for managing and invalidating queries
+
+	const postOwner = post.user;
+	const isLiked = post.likes.includes(authUser._id); // Check if the authenticated user has liked the post
+
+	// Check if the authenticated user is the owner of the post
+	const isMyPost = authUser._id === post.user._id;
+
+	const formattedDate = formatPostDate(post.createdAt); // Format the post creation date
 
 	const { mutate: deletePost, isPending: isDeleting } = useMutation({
 		mutationFn: async () => {
@@ -72,15 +81,35 @@ const Post = ({ post }) => {
 		},
 	}); // Mutation for liking a post
 
-	const postOwner = post.user;
-	const isLiked = post.likes.includes(authUser._id); // Check if the authenticated user has liked the post
-
-	// Check if the authenticated user is the owner of the post
-	const isMyPost = authUser._id === post.user._id;
-
-	const formattedDate = "1h";
-
-	const isCommenting = false;
+	const { mutate: commentPost, isPending: isCommenting } = useMutation({
+		mutationFn: async () => {
+			try {
+				const res = await fetch(`/api/posts/comment/${post._id}`, {
+					method: "POST",
+					headers: {
+						"Content-Type": "application/json",
+					},
+					body: JSON.stringify({ text: comment }),
+				});
+				const data = await res.json();
+				if (!res.ok) {
+					throw new Error(data.error || "Failed to post comment");
+				}
+				return data;
+			} catch (error) {
+				throw new Error("Failed to post comment", error);
+			}
+		},
+		onSuccess: () => {
+			toast.success("Comment posted successfully");
+			setComment(""); // Clear the comment input after successful posting
+			// Invalidate the posts query here to refetch the posts and get the updated comments
+			queryClient.invalidateQueries({ queryKey: ["posts"] });
+		},
+		onError: (error) => {
+			toast.error("Failed to post comment", error.message);
+		},
+	}); // Mutation for commenting on a post
 
 	const handleDeletePost = () => {
 		deletePost(); // Call the deletePost mutation to delete the post
@@ -88,6 +117,8 @@ const Post = ({ post }) => {
 
 	const handlePostComment = (e) => {
 		e.preventDefault();
+		if (isCommenting) return; // Prevent multiple comment requests while one is already in progress
+		commentPost(); // Call the commentPost mutation to post the comment
 	};
 
 	const handleLikePost = () => {

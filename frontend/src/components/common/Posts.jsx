@@ -4,13 +4,17 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 
 // The Posts component is responsible for fetching and displaying a list of posts based on the provided feedType. It uses the useQuery hook from react-query to manage data fetching and caching. The component also handles loading states and displays appropriate messages when there are no posts to show.
-const Posts = ({ feedType }) => {
+const Posts = ({ feedType, username, userId }) => {
 	const getPostEndpoint = () => {
 		switch (feedType) {
 			case "forYou":
 				return "/api/posts/all";
 			case "following":
 				return "/api/posts/following";
+			case "posts":
+				return `/api/posts/user/${username}`;
+			case "likes":
+				return `/api/posts/likes/${userId}`;
 			default:
 				return "/api/posts/all";
 		}
@@ -44,7 +48,7 @@ const Posts = ({ feedType }) => {
 	// The useEffect hook is used to refetch posts whenever the feedType changes. This ensures that the displayed posts are always relevant to the selected feed type. The refetch function is included in the dependency array to ensure that it is called whenever it changes.
 	useEffect(() => {
 		refetch();
-	}, [feedType, refetch]);
+	}, [feedType, refetch, username]);
 
 	return (
 		<>

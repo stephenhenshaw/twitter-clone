@@ -10,7 +10,7 @@ export const formatPostDate = (createdAt) => {
 	const timeDifferenceInDays = Math.floor(timeDifferenceInHours / 24);
 
 	if (timeDifferenceInDays > 1) {
-		return createdAtDate.toLocaleDateString("en-US", {
+		return createdAtDate.toLocaleDateString("en-GB", {
 			month: "short",
 			day: "numeric",
 		});

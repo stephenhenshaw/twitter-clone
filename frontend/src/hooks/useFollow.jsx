@@ -31,7 +31,6 @@ const useFollow = () => {
 				queryClient.invalidateQueries({ queryKey: ["suggestedUsers"] }),
 				queryClient.invalidateQueries({ queryKey: ["authUser"] }),
 			]); //Represents the completion of an asynchronous operation
-			toast.success("Followed successfully!");
 		},
 		// On error, show an error toast with the error message
 		onError: (error) => {
